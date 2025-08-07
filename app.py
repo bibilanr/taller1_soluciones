@@ -7,8 +7,6 @@ import numpy as np
 import pandas as pd
 import datetime as dt
 
-
-
 app = dash.Dash(
     __name__,
     meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
@@ -23,13 +21,10 @@ app.config.suppress_callback_exceptions = True
 def load_data():
     # Cargar el archivo CSV
     df = pd.read_csv('datos_energia.csv')
-
     # Convertir la columna de fecha a formato datetime
     df['fecha'] = pd.to_datetime(df['fecha'])
-
     # Establecer la columna 'fecha' como índice del DataFrame
     df.set_index('fecha', inplace=True)
-
     # Retornar el DataFrame procesado
     return df
     
